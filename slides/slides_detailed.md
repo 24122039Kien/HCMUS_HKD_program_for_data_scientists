@@ -2,7 +2,7 @@
 ## Đề tài: Phân tích và Dự báo Tỷ lệ Tự tử Toàn cầu (1985–2016)
 **Môn học:** CSC17104 – Lập trình cho Khoa học Dữ liệu (FIT-HCMUS)  
 **Nhóm thực hiện:** Phan Nguyễn Gia Huy (TV1) · Phạm Hoàng Hải Đăng (TV2) · Nguyễn Đỗ Bảo Kiên (TV3)  
-**Thời lượng:** 15 phút trình bày (5 phút/thành viên) + 10 phút hỏi đáp | **Tổng số:** 35 slide chính + 3 slide dự phòng (**38 slide ≤ 40**)
+**Thời lượng:** 15 phút trình bày (chia theo câu hỏi phụ trách, xem bảng dưới) + 10 phút hỏi đáp | **Tổng số:** 35 slide chính + 3 slide dự phòng (**38 slide ≤ 40**)
 
 ---
 
@@ -268,7 +268,7 @@
 - **Nội dung trên slide:**
   - **Độ trễ 2 năm (`lag-2`, 2,028 cặp, 94 nước):** $r = -0.0737$, độ dốc **−0.0771** (mạnh hơn nhẹ nhưng vẫn yếu).
   - **Loại bỏ cú sốc cực đoan ($|\%\Delta \text{GDP}| > 20\%$, còn 1,828 cặp):** $r = -0.0129$ — tín hiệu gần như biến mất.
-  - **Hàm ý:** Tín hiệu yếu quan sát được chủ yếu đến từ vài đợt khủng hoảng nghiêm trọng (như khủng hoảng tài chính châu Á 1997, khủng hoảng 2008); tăng trưởng kinh tế thường nhật không tự động làm giảm tự tử.
+  - **Hàm ý:** Tín hiệu yếu quan sát được có thể đến từ một số ít năm sốc GDP cực đoan (hình Q3 đánh dấu mốc khủng hoảng 1997 và 2008, nhưng hai mốc này chưa được kiểm định riêng); tăng trưởng kinh tế thường nhật không tự động làm giảm tự tử.
   - **Giới hạn:** Dữ liệu là GDP danh nghĩa theo USD hiện hành, chịu ảnh hưởng tỷ giá và lạm phát.
 - **Hình ảnh (từ repo):** `data/processed/tv2_q3_crisis.png`
 - **Gợi ý lời nói:** Khi bỏ các năm khủng hoảng cực đoan trên 20%, hệ số tương quan gần như về 0. Điều này cho thấy chính sách an sinh nên tập trung ứng phó các cú sốc khủng hoảng thay vì chỉ trông chờ vào tăng trưởng GDP đều đặn.
@@ -480,11 +480,11 @@
     - Tỷ lệ trung bình (`5–30`, $n=1,864$): **2.488 → 2.215 (+10.96%)**
     - Tỷ lệ thấp (`< 5`, $n=2,127$): **1.005 → 1.185 (−17.91%, kém baseline)**
   - **Nguồn sai số cực đại:** Các phân nhóm dân số siêu nhỏ (vd: Suriname nam `75+`: `187.06 → 18.28`; Saint Vincent nam `75+`: `0 → 69.44` chỉ vì thêm 1 ca).
-  - **Permutation Importance (XAI):** `rate_t` áp đảo (**+11.18 MAE** khi xáo trộn), `delta_rate` **+0.47**; GDP gần như không đóng góp (**+0.009** — khớp hoàn toàn với Q3).
+  - **Permutation Importance (XAI):** `rate_t` áp đảo (**+11.18 MAE** khi xáo trộn), `delta_rate` **+0.47**; GDP gần như không đóng góp (**+0.009**), phù hợp với kết quả Q3 (Q6 dùng mức GDP, Q3 dùng biến động GDP).
 - **Hình ảnh (từ repo):**
   - Trái: `data/processed/tv3_q6_fig2_error_breakdown.png`
   - Phải: `data/processed/tv3_q6_fig3_permutation_importance.png`
-- **Gợi ý lời nói:** Phân tích lỗi chỉ ra ứng dụng thực tế rất rõ: chỉ nên dùng mô hình cho nhóm rủi ro trung bình–cao, còn nhóm tỷ lệ thấp nên giữ baseline. Đồng thời GDP hầu như không đóng góp dự báo ngắn hạn, nhất quán tuyệt đối với Q3.
+- **Gợi ý lời nói:** Phân tích lỗi chỉ ra ứng dụng thực tế rất rõ: chỉ nên dùng mô hình cho nhóm rủi ro trung bình–cao, còn nhóm tỷ lệ thấp nên giữ baseline. Đồng thời GDP hầu như không đóng góp dự báo ngắn hạn, phù hợp với kết quả Q3.
 
 ---
 
@@ -541,7 +541,7 @@
 ### Slide 36. [Dự phòng Q5] Vì sao loại bỏ riêng Nga lại làm tỷ lệ giảm mạnh?
 - **Người trình bày:** TV3 (Kiên)
 - **Nội dung trên slide:**
-  - Trong 10 năm mốc có HDI, **Nga chiếm 7.1% tổng dân số** nhưng chiếm tới **16.0% tổng số ca tự tử** (tỷ lệ nền `32.78 ca/100k`).
+  - Trong 10 năm mốc có HDI, **Nga chiếm 7.1% tổng dân số** nhưng chiếm tới **16.0% tổng số ca tự tử** (tỷ lệ gộp của Nga trong 10 năm này là `28.7 ca/100k`; số `32.78` là tỷ lệ trên toàn bộ dữ liệu ở phần EDA).
   - Khi bỏ riêng Nga: tỷ lệ gộp tụt từ **12.68 → 11.46 ca/100k** (`Bias%` giảm từ `−12.24%` xuống `−2.91%`), trong khi trung vị cấp nước–năm hầu như không đổi (**10.06 → 9.84**).
   - Kết luận: Độ lệch lớn ở phép gộp theo dân số bị chi phối mạnh bởi một vài quốc gia có trọng số lớn bị thiếu toàn chuỗi HDI.
 - **Hình ảnh (từ repo):** `data/processed/tv3_q5_fig4_robustness.png` *(tham chiếu nhanh nếu cần)*.
@@ -562,6 +562,6 @@
 - **Người trình bày:** Bất kỳ thành viên nào (TV1 / TV2 / TV3)
 - **Nội dung trên slide:**
   - **Minh bạch biến đổi dữ liệu:** Mọi bước lọc, gộp, ghép đều gọi `check_row_count()` in số dòng trước/sau.
-  - **Tái lập độc lập (đã kiểm chứng trên Windows):** Cài mới từ `environment.yml`, chạy *Restart & Run All* đạt **66/66 ô code** qua cả 3 notebook chính (khớp MAE Q6 đến 3 chữ số thập phân).
+  - **Tái lập độc lập (đã kiểm chứng trên Windows):** Cài mới từ `environment.yml`, chạy *Restart & Run All* trọn **74 ô code** của 3 notebook chính (30 + 32 + 12) (khớp MAE Q6 đến 3 chữ số thập phân).
   - **Quản trị nhóm & Liêm chính học thuật:** Làm việc trên nhánh Git riêng (`feature/*`, `docs/*`), rà soát chéo trước khi merge vào `main`, khai báo đầy đủ phiên dùng AI theo từng thành viên tại `LLM_USAGE.md`.
 - **Hình ảnh:** Không cần ảnh thêm.
