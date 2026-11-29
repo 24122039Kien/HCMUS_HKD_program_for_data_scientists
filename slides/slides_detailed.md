@@ -1,7 +1,7 @@
 # NỘI DUNG CHI TIẾT SLIDE THUYẾT TRÌNH (38 SLIDE)
 ## Đề tài: Phân tích và Dự báo Tỷ lệ Tự tử Toàn cầu (1985–2016)
 **Môn học:** CSC17104 – Lập trình cho Khoa học Dữ liệu (FIT-HCMUS)  
-**Nhóm thực hiện:** Phan Nguyễn Gia Huy (TV1) · Phạm Hoàng Hải Đăng (TV2) · Nguyễn Đỗ Bảo Kiên (TV3)  
+**Nhóm thực hiện:** Phan Nguyễn Gia Huy · Phạm Hoàng Hải Đăng · Nguyễn Đỗ Bảo Kiên  
 **Thời lượng:** 15 phút trình bày (5 phút/thành viên) + 10 phút hỏi đáp | **Tổng số:** 35 slide chính + 3 slide dự phòng (**38 slide ≤ 40**)
 
 ---
@@ -10,11 +10,11 @@
 
 | Phần | Slide | Người trình bày | Thời gian | Ảnh sử dụng từ `data/processed/` |
 | :--- | :---: | :---: | :---: | :--- |
-| Mở đầu & EDA | 1–7 | TV1 (1–5), TV2 (6), TV3 (7) | 0:00 – 2:30 | `tv2_fig1_distribution.png`, `tv2_fig2_outlier_population.png`, `tv2_fig3_correlation.png` |
-| Q1 & Q2 | 8–15 | TV1 (Huy) | 2:30 – 6:00 | `tv1_q1_fig1_trend_comparison.png`, `tv1_q1_fig2_bias_and_counts.png`, `tv1_q1_fig3_robustness.png`, `tv1_q2_fig1_forest_diff.png`, `tv1_q2_fig2_ratio_boxplot.png` |
-| Q3 & Q4 | 16–22 | TV2 (Đăng) | 6:00 – 9:15 | `tv2_q3_gdp.png`, `tv2_q3_crisis.png`, `tv2_q4_asr.png`, `tv2_q4_age.png` |
-| Q5 & Q6 | 23–32 | TV3 (Kiên) | 9:15 – 13:45 | `tv3_q5_fig1_hdi_matrix.png`, `tv3_q5_fig2_missing_by_region.png`, `tv3_q5_fig3_bias_by_age.png`, `tv3_q5_fig4_robustness.png`, `tv3_q6_fig1_actual_vs_pred.png`, `tv3_q6_fig2_error_breakdown.png`, `tv3_q6_fig3_permutation_importance.png` |
-| Tổng kết | 33–35 | TV1 (Huy) | 13:45 – 15:00 | *(Bảng/Infographic tổng hợp)* |
+| Mở đầu & EDA | 1–7 | Gia Huy (1–5), Hải Đăng (6), Bảo Kiên (7) | 0:00 – 2:30 | `tv2_fig1_distribution.png`, `tv2_fig2_outlier_population.png`, `tv2_fig3_correlation.png` |
+| Q1 & Q2 | 8–15 | Gia Huy | 2:30 – 6:00 | `tv1_q1_fig1_trend_comparison.png`, `tv1_q1_fig2_bias_and_counts.png`, `tv1_q1_fig3_robustness.png`, `tv1_q2_fig1_forest_diff.png`, `tv1_q2_fig2_ratio_boxplot.png` |
+| Q3 & Q4 | 16–22 | Hải Đăng | 6:00 – 9:15 | `tv2_q3_gdp.png`, `tv2_q3_crisis.png`, `tv2_q4_asr.png`, `tv2_q4_age.png` |
+| Q5 & Q6 | 23–32 | Bảo Kiên | 9:15 – 13:45 | `tv3_q5_fig1_hdi_matrix.png`, `tv3_q5_fig2_missing_by_region.png`, `tv3_q5_fig3_bias_by_age.png`, `tv3_q5_fig4_robustness.png`, `tv3_q6_fig1_actual_vs_pred.png`, `tv3_q6_fig2_error_breakdown.png`, `tv3_q6_fig3_permutation_importance.png` |
+| Tổng kết | 33–35 | Gia Huy | 13:45 – 15:00 | *(Bảng/Infographic tổng hợp)* |
 | Dự phòng Q&A | 36–38 | Phụ trách câu hỏi | Khi được hỏi | *(Bảng số liệu kiểm chứng)* |
 
 > **Lưu ý thiết kế chung:** Không dán code lên slide. Font tối thiểu 18pt cho nội dung, 28–32pt cho tiêu đề; dùng bảng màu thống nhất từ `src/visualization.py`; luôn ghi rõ cỡ mẫu $n$ và đơn vị (ca/100k dân) trên mỗi biểu đồ.
@@ -24,7 +24,7 @@
 # PHẦN 1: MỞ ĐẦU & KHÁM PHÁ DỮ LIỆU (SLIDE 1–7 · 2 PHÚT 30 GIÂY)
 
 ### Slide 1. Trang tiêu đề
-- **Người trình bày:** TV1 (Huy) · *20 giây*
+- **Người trình bày:** Gia Huy · *20 giây*
 - **Bố cục:** Nền tối giản học thuật, tiêu đề lớn ở giữa, thông tin môn học & nhóm ở dưới.
 - **Nội dung trên slide:**
   - **Tiêu đề:** TỶ LỆ TỰ TỬ TOÀN CẦU 1985–2015: ĐỌC ĐÚNG CON SỐ TRƯỚC KHI KẾT LUẬN
@@ -37,7 +37,7 @@
 ---
 
 ### Slide 2. Tổng quan bộ dữ liệu & nguồn bổ sung
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** Trái: 4 thẻ thông số (KPI cards); Phải: Bảng minh họa 3 dòng dữ liệu mẫu.
 - **Nội dung trên slide:**
   - **Nguồn chính:** Kaggle *Suicide Rates Overview 1985 to 2016* (Russell Yates, 2018), tổng hợp từ **WHO, World Bank, UNDP** (giấy phép World Bank / CC BY 4.0).
@@ -50,7 +50,7 @@
 ---
 
 ### Slide 3. Lộ trình 6 câu hỏi nghiên cứu
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** Bảng tóm tắt 6 dòng full-width, tô màu nhẹ theo 3 thành viên.
 - **Nội dung trên slide:**
 
@@ -69,7 +69,7 @@
 ---
 
 ### Slide 4. Ba quy ước xử lý xuyên suốt đồ án
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** 3 cột đứng (3 nguyên tắc vàng), mỗi cột 1 tiêu đề + 1 câu giải thích ngắn.
 - **Nội dung trên slide:**
   1. **Tính tỷ lệ gộp theo dân số:** Luôn dùng $100{,}000 \times \frac{\sum \text{suicides}}{\sum \text{population}}$, **tuyệt đối không** lấy trung bình cộng cột `suicides/100k pop` (tránh Simpson's Paradox).
@@ -81,7 +81,7 @@
 ---
 
 ### Slide 5. EDA (1/3): Chất lượng dữ liệu & độ phủ thời gian
-- **Người trình bày:** TV1 (Huy) · *20 giây*
+- **Người trình bày:** Gia Huy · *20 giây*
 - **Bố cục:** 2 khối trái–phải: Trái là bảng kiểm tra chất lượng; Phải là con số độ phủ thời gian.
 - **Nội dung trên slide:**
   - **Lỗi định dạng đã xử lý:** Cột `' gdp_for_year ($) '` dính khoảng trắng thừa và lưu dạng chuỗi có dấu phẩy → chuẩn hóa thành `gdp_for_year` (`int64`).
@@ -93,7 +93,7 @@
 ---
 
 ### Slide 6. EDA (2/3): Phân phối lệch phải & ngoại lai từ quốc gia dân số nhỏ
-- **Người trình bày:** TV2 (Đăng) · *25 giây*
+- **Người trình bày:** Hải Đăng · *25 giây*
 - **Bố cục:** Trái: 3 gạch đầu dòng súc tích; Phải: 2 biểu đồ xếp dọc hoặc ngang.
 - **Nội dung trên slide:**
   - **Phân phối lệch phải cực mạnh:** Skewness `suicides_no` = **10.35**, `suicides/100k` = **2.96** do chênh lệch quy mô dân số khổng lồ giữa các nước.
@@ -107,7 +107,7 @@
 ---
 
 ### Slide 7. EDA (3/3): Tỷ lệ theo tuổi, giới tính & mức độ thiếu HDI
-- **Người trình bày:** TV3 (Kiên) · *30 giây*
+- **Người trình bày:** Bảo Kiên · *30 giây*
 - **Bố cục:** Trái: 4 phát hiện định lượng; Phải: 1 khung nhấn mạnh "Bẫy số ca vs tỷ lệ".
 - **Nội dung trên slide:**
   - **Tỷ lệ tăng đơn điệu theo tuổi:** Từ **0.62** (`5–14`) vọt lên **24.52 ca/100k** (`75+`).
@@ -119,10 +119,10 @@
 
 ---
 
-# PHẦN 2: CÂU HỎI 1 & CÂU HỎI 2 (SLIDE 8–15 · TV1: HUY · 3 PHÚT 30 GIÂY)
+# PHẦN 2: CÂU HỎI 1 & CÂU HỎI 2 (SLIDE 8–15 · GIA HUY · 3 PHÚT 30 GIÂY)
 
 ### Slide 8. Q1 – Đặt vấn đề & Thiết kế Cohort (D2, D3, D6)
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** 1 hộp câu hỏi ở trên; 3 thẻ so sánh 3 tập mẫu ở dưới.
 - **Nội dung trên slide:**
   - **Câu hỏi:** Tỷ lệ tự tử toàn cầu 1990–2015 thực sự giảm nhanh, hay bị phóng đại do tập nước nộp báo cáo thay đổi theo thời gian?
@@ -136,7 +136,7 @@
 ---
 
 ### Slide 9. Q1 – Kết quả: Số liệu thô phóng đại mức giảm hơn gấp đôi
-- **Người trình bày:** TV1 (Huy) · *40 giây*
+- **Người trình bày:** Gia Huy · *40 giây*
 - **Bố cục:** Trái (65%): Biểu đồ; Phải (35%): 3 con số nổi bật.
 - **Nội dung trên slide:**
   - Cả hai đường đều đạt đỉnh quanh **1995 (~15.3 ca/100k)** (cú sốc hậu Xô viết ở Đông Âu).
@@ -149,7 +149,7 @@
 ---
 
 ### Slide 10. Q1 – Cơ chế gây thiên lệch chọn mẫu (Selection Bias)
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** Trái (65%): Biểu đồ; Phải (35%): Giải thích 3 bước ngắn.
 - **Nội dung trên slide:**
   - Số quốc gia báo cáo biến động mạnh theo thời gian (**77–89 nước/năm** giai đoạn 1995–2014).
@@ -161,7 +161,7 @@
 ---
 
 ### Slide 11. Q1 – Kiểm tra độ vững (D6) & Hàm ý chính sách
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** Trái (60%): Biểu đồ độ vững; Phải (40%): Hàm ý & giới hạn.
 - **Nội dung trên slide:**
   - **Kiểm tra độ vững:** Nới lỏng ngưỡng lên `Relaxed Cohort` (**50 nước**): mức giảm là **−8.81%**, vẫn chậm hơn rõ rệt so với **−12.96%** của mẫu gộp.
@@ -173,7 +173,7 @@
 ---
 
 ### Slide 12. Q2 – Thiết kế ghép cặp Nam–Nữ & Cluster Bootstrap (D3, D4, D5)
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** Sơ đồ luồng 3 bước ngang: Ghép cặp → 2 thước đo → Bootstrap CI.
 - **Nội dung trên slide:**
   - **Câu hỏi:** Chênh lệch tỷ lệ tử vong giữa Nam và Nữ biến động như thế nào qua 6 nhóm tuổi?
@@ -186,7 +186,7 @@
 ---
 
 ### Slide 13. Q2 – Chênh lệch tuyệt đối tăng vọt theo độ tuổi
-- **Người trình bày:** TV1 (Huy) · *40 giây*
+- **Người trình bày:** Gia Huy · *40 giây*
 - **Bố cục:** Trái (58%): Forest plot; Phải (42%): Bảng 4 mốc tuổi tiêu biểu.
 - **Nội dung trên slide:**
 
@@ -204,7 +204,7 @@
 ---
 
 ### Slide 14. Q2 – Nghịch lý giữa Thước đo Tuyệt đối và Tương đối
-- **Người trình bày:** TV1 (Huy) · *40 giây*
+- **Người trình bày:** Gia Huy · *40 giây*
 - **Bố cục:** Trái (58%): Boxplot tỷ số Nam/Nữ; Phải (42%): Hộp so sánh 2 kỷ lục.
 - **Nội dung trên slide:**
   - **Kỷ lục hiệu số tuyệt đối (`75+`):** Nam **44.09** vs Nữ **12.67 ca/100k** → chênh **+28.35** (tỷ số chỉ **3.48 lần**).
@@ -216,7 +216,7 @@
 ---
 
 ### Slide 15. Q2 – Hàm ý phân bổ nguồn lực y tế công cộng
-- **Người trình bày:** TV1 (Huy) · *20 giây*
+- **Người trình bày:** Gia Huy · *20 giây*
 - **Bố cục:** 2 thẻ chiến lược song song (2 nhóm đích).
 - **Nội dung trên slide:**
   - **Nhóm Nam 25–34 tuổi (Rủi ro tương đối cực đại – 4.41×):** Cần chương trình sàng lọc stress nghề nghiệp, giảm kỳ thị tiếp cận tư vấn tâm lý ở nam giới trẻ.
@@ -227,10 +227,10 @@
 
 ---
 
-# PHẦN 3: CÂU HỎI 3 & CÂU HỎI 4 (SLIDE 16–22 · TV2: ĐĂNG · 3 PHÚT 15 GIÂY)
+# PHẦN 3: CÂU HỎI 3 & CÂU HỎI 4 (SLIDE 16–22 · HẢI ĐĂNG · 3 PHÚT 15 GIÂY)
 
 ### Slide 16. Q3 – Biến động GDP & Tỷ lệ tự tử: Phương pháp Sai phân bậc nhất (D2, D3, D4)
-- **Người trình bày:** TV2 (Đăng) · *30 giây*
+- **Người trình bày:** Hải Đăng · *30 giây*
 - **Bố cục:** Công thức sai phân ở trên; 3 điểm kỹ thuật chính ở dưới.
 - **Nội dung trên slide:**
   - **Câu hỏi:** Trong nội bộ cùng một quốc gia, năm GDP/người tăng hay giảm mạnh có kéo theo biến động tỷ lệ tự tử không?
@@ -244,7 +244,7 @@
 ---
 
 ### Slide 17. Q3 – Kết quả: Tương quan nghịch chu kỳ rất yếu & phân tầng thu nhập
-- **Người trình bày:** TV2 (Đăng) · *45 giây*
+- **Người trình bày:** Hải Đăng · *45 giây*
 - **Bố cục:** Trái (58%): Biểu đồ phân tầng; Phải (42%): Chỉ số toàn mẫu + Bảng 3 nhóm GDP.
 - **Nội dung trên slide:**
   - **Toàn mẫu (2,148 cặp):** Pearson **$r = -0.0289$**, Spearman **$\rho = -0.0544$**.
@@ -263,7 +263,7 @@
 ---
 
 ### Slide 18. Q3 – Kiểm tra độ vững (D6), Khủng hoảng điển hình & Giới hạn
-- **Người trình bày:** TV2 (Đăng) · *30 giây*
+- **Người trình bày:** Hải Đăng · *30 giây*
 - **Bố cục:** Trái (58%): Biểu đồ chuỗi thời gian các nước khủng hoảng; Phải (42%): 3 kết luận độ vững.
 - **Nội dung trên slide:**
   - **Độ trễ 2 năm (`lag-2`, 2,028 cặp, 94 nước):** $r = -0.0737$, độ dốc **−0.0771** (mạnh hơn nhẹ nhưng vẫn yếu).
@@ -276,7 +276,7 @@
 ---
 
 ### Slide 19. Q4 – Già hóa dân số: Chuẩn hóa tuổi (ASR) & Phân rã Kitagawa
-- **Người trình bày:** TV2 (Đăng) · *30 giây*
+- **Người trình bày:** Hải Đăng · *30 giây*
 - **Bố cục:** Trên: Câu hỏi & phạm vi mẫu; Dưới: 2 hộp phương pháp (WHO ASR & Kitagawa).
 - **Nội dung trên slide:**
   - **Câu hỏi:** Giữa 1995–2000 và 2010–2015, sự già hóa dân số đã che lấp bao nhiêu phần mức giảm tỷ lệ tự tử?
@@ -289,7 +289,7 @@
 ---
 
 ### Slide 20. Q4 – Kết quả: WHO ASR giảm nhanh hơn Tỷ lệ thô khoảng 25%
-- **Người trình bày:** TV2 (Đăng) · *30 giây*
+- **Người trình bày:** Hải Đăng · *30 giây*
 - **Bố cục:** Trái (62%): Biểu đồ so sánh Thô vs ASR; Phải (38%): 2 thẻ số nổi bật.
 - **Nội dung trên slide:**
   - **Tỷ lệ thô (Crude Rate):** **14.515 → 12.428 ca/100k** (**−2.087**).
@@ -301,7 +301,7 @@
 ---
 
 ### Slide 21. Q4 – Phân rã Kitagawa: Già hóa triệt tiêu 38.75% cải thiện thực chất
-- **Người trình bày:** TV2 (Đăng) · *40 giây*
+- **Người trình bày:** Hải Đăng · *40 giây*
 - **Bố cục:** Trái (60%): Biểu đồ dịch chuyển cơ cấu tuổi & phân rã; Phải (40%): Đẳng thức Kitagawa.
 - **Nội dung trên slide:**
   - **Đẳng thức phân rã Kitagawa (kiểm chứng khớp tuyệt đối):**
@@ -316,7 +316,7 @@
 ---
 
 ### Slide 22. Q4 – Kiểm tra độ vững (D6) & Hàm ý báo cáo dịch tễ
-- **Người trình bày:** TV2 (Đăng) · *25 giây*
+- **Người trình bày:** Hải Đăng · *25 giây*
 - **Bố cục:** 3 gạch đầu dòng ngắn + 1 khung hàm ý nổi bật.
 - **Nội dung trên slide:**
   - **Kiểm tra độ vững (đổi bộ trọng số):** Dùng dân số trung bình của chính mẫu làm chuẩn: **14.654 → 11.843** (**−2.810**), kết luận ASR giảm mạnh hơn tỷ lệ thô hoàn toàn không đổi.
@@ -328,10 +328,10 @@
 
 ---
 
-# PHẦN 4: CÂU HỎI 5 & CÂU HỎI 6 (SLIDE 23–32 · TV3: KIÊN · 4 PHÚT 30 GIÂY)
+# PHẦN 4: CÂU HỎI 5 & CÂU HỎI 6 (SLIDE 23–32 · BẢO KIÊN · 4 PHÚT 30 GIÂY)
 
 ### Slide 23. Q5 – Cơ chế thiếu dữ liệu HDI: Tách rõ 2 nguồn thiếu (D2)
-- **Người trình bày:** TV3 (Kiên) · *40 giây*
+- **Người trình bày:** Bảo Kiên · *40 giây*
 - **Bố cục:** Trái (60%): Heatmap ma trận thiếu HDI; Phải (40%): Phân tách 69.94%.
 - **Nội dung trên slide:**
   - **Câu hỏi:** Nếu chỉ giữ các dòng có HDI (*complete-case*), ước lượng tỷ lệ tự tử bị lệch bao nhiêu và nặng nhất ở nhóm nào?
@@ -345,7 +345,7 @@
 ---
 
 ### Slide 24. Q5 – Ghép dữ liệu vùng miền World Bank (D1) & Phân bố thiếu HDI
-- **Người trình bày:** TV3 (Kiên) · *30 giây*
+- **Người trình bày:** Bảo Kiên · *30 giây*
 - **Bố cục:** Trái (60%): Biểu đồ thiếu theo khu vực; Phải (40%): Kết quả ghép D1.
 - **Nội dung trên slide:**
   - **Ghép bảng ngoài (D1):** Ghép `country_region.csv` (World Bank) vào dataset WHO; chuẩn hóa **11 tên nước không khớp** (vd: `Republic of Korea`, `Czech Republic`, `Macau`...), bảo toàn nguyên vẹn **27,660 dòng** (sau khi bỏ 2016).
@@ -357,7 +357,7 @@
 ---
 
 ### Slide 25. Q5 – Mức sai lệch ước lượng của Complete-case Analysis (D3, D4)
-- **Người trình bày:** TV3 (Kiên) · *45 giây*
+- **Người trình bày:** Bảo Kiên · *45 giây*
 - **Bố cục:** Trái (58%): Biểu đồ so sánh Bias theo tuổi; Phải (42%): Các con số lệch chính.
 - **Nội dung trên slide:**
   - **Toàn tập 10 năm:** Mọi dòng **12.68** → *Complete-case* **11.13 ca/100k** → **Bias% = −12.24%** (KTC 95% cluster bootstrap: **`[−29.07%, +0.18%]`**).
@@ -372,7 +372,7 @@
 ---
 
 ### Slide 26. Q5 – Kiểm định thống kê cấp nước–năm: Vì sao $p$-value lớn? (D5)
-- **Người trình bày:** TV3 (Kiên) · *30 giây*
+- **Người trình bày:** Bảo Kiên · *30 giây*
 - **Bố cục:** 2 cột so sánh: Trái là Kiểm định không trọng số; Phải là Tỷ lệ có trọng số dân số.
 - **Nội dung trên slide:**
   - **Kiểm định hai mẫu (cấp cặp nước–năm):** Mann-Whitney U (**$p = 0.4306$**), Kolmogorov-Smirnov (**$p = 0.2639$**).
@@ -387,7 +387,7 @@
 ---
 
 ### Slide 27. Q5 – Kiểm tra độ vững (D6): Riêng Nga chiếm ~76% độ lệch
-- **Người trình bày:** TV3 (Kiên) · *40 giây*
+- **Người trình bày:** Bảo Kiên · *40 giây*
 - **Bố cục:** Trái (55%): Biểu đồ độ vững; Phải (45%): Bảng 5 kịch bản.
 - **Nội dung trên slide:**
 
@@ -406,7 +406,7 @@
 ---
 
 ### Slide 28. Q5 – Hàm ý xử lý dữ liệu khuyết thiếu
-- **Người trình bày:** TV3 (Kiên) · *25 giây*
+- **Người trình bày:** Bảo Kiên · *25 giây*
 - **Bố cục:** 3 khuyến nghị hành động rõ ràng.
 - **Nội dung trên slide:**
   - **Không nên xóa bỏ dòng thiếu HDI mặc định:** Sẽ đánh giá thấp tỷ lệ tự tử, đặc biệt tại Châu Âu & Trung Á và nhóm tuổi `25–34`.
@@ -418,7 +418,7 @@
 ---
 
 ### Slide 29. Q6 (Machine Learning) – Thiết kế bài toán & Chống rò rỉ dữ liệu
-- **Người trình bày:** TV3 (Kiên) · *40 giây*
+- **Người trình bày:** Bảo Kiên · *40 giây*
 - **Bố cục:** Sơ đồ trục thời gian Train (1990–2010) | Test (2011–2015) + Danh sách đặc trưng.
 - **Nội dung trên slide:**
   - **Bài toán:** Dự báo tỷ lệ tự tử năm **$t+1$** cho từng nhóm `(country, sex, age)` chỉ từ thông tin sẵn có đến hết năm $t$.
@@ -434,7 +434,7 @@
 ---
 
 ### Slide 30. Q6 – Baseline Persistence & Lựa chọn mô hình qua TimeSeriesSplit CV
-- **Người trình bày:** TV3 (Kiên) · *40 giây*
+- **Người trình bày:** Bảo Kiên · *40 giây*
 - **Bố cục:** Trái: Giải thích Baseline & mục tiêu dự báo hiệu số $\Delta$; Phải: Bảng kết quả CV 5-fold.
 - **Nội dung trên slide:**
   - **Trivial Baseline (Persistence):** Lấy tỷ lệ năm $t$ dự báo năm $t+1$ ($\hat{y}_{t+1} = y_t$); độ tự tương quan trên Train đạt **$r = 0.930$**.
@@ -455,7 +455,7 @@
 ---
 
 ### Slide 31. Q6 – Đánh giá trên tập Test (Đúng 1 lần duy nhất)
-- **Người trình bày:** TV3 (Kiên) · *40 giây*
+- **Người trình bày:** Bảo Kiên · *40 giây*
 - **Bố cục:** Trái (58%): Biểu đồ Actual vs Predicted; Phải (42%): Bảng kết quả Test.
 - **Nội dung trên slide:**
 
@@ -472,7 +472,7 @@
 ---
 
 ### Slide 32. Q6 – Phân tích lỗi (Error Analysis) & Giải thích mô hình (XAI)
-- **Người trình bày:** TV3 (Kiên) · *45 giây*
+- **Người trình bày:** Bảo Kiên · *45 giây*
 - **Bố cục:** Trên: 2 biểu đồ đặt song song; Dưới: 3 phát hiện cốt lõi.
 - **Nội dung trên slide:**
   - **Mô hình thắng mạnh ở nhóm rủi ro cao, nhưng kém ở nhóm thấp:**
@@ -488,10 +488,10 @@
 
 ---
 
-# PHẦN 5: TỔNG KẾT (SLIDE 33–35 · TV1: HUY · 1 PHÚT 15 GIÂY)
+# PHẦN 5: TỔNG KẾT (SLIDE 33–35 · GIA HUY · 1 PHÚT 15 GIÂY)
 
 ### Slide 33. Năm phát hiện cốt lõi xuyên suốt đồ án
-- **Người trình bày:** TV1 (Huy) · *40 giây*
+- **Người trình bày:** Gia Huy · *40 giây*
 - **Bố cục:** 5 thẻ ngang đánh số 1–5, mỗi thẻ in đậm 1 con số trọng tâm.
 - **Nội dung trên slide:**
   1. **Q1 (Bẫy chọn mẫu):** Số liệu thô phóng đại mức giảm toàn cầu **hơn gấp đôi** (**−12.96%** vs **−6.18%** trên 34 nước cố định).
@@ -505,7 +505,7 @@
 ---
 
 ### Slide 34. Giới hạn nghiên cứu & Hướng mở rộng
-- **Người trình bày:** TV1 (Huy) · *30 giây*
+- **Người trình bày:** Gia Huy · *30 giây*
 - **Bố cục:** 2 cột đối xứng: Giới hạn (Trái) → Hướng mở rộng tương ứng (Phải).
 - **Nội dung trên slide:**
   - **Giới hạn chính:**
@@ -522,7 +522,7 @@
 ---
 
 ### Slide 35. Cảm ơn & Thông tin tái lập đồ án
-- **Người trình bày:** TV1 (Huy) · *5 giây*
+- **Người trình bày:** Gia Huy · *5 giây*
 - **Bố cục:** Tối giản, lời cảm ơn ở giữa, khung thông tin tái lập ở dưới.
 - **Nội dung trên slide:**
   - **Cảm ơn thầy và các bạn đã lắng nghe!**
@@ -539,7 +539,7 @@
 # PHẦN 6: SLIDE DỰ PHÒNG CHO HỎI ĐÁP (SLIDE 36–38 · CHỈ MỞ KHI ĐƯỢC HỎI)
 
 ### Slide 36. [Dự phòng Q5] Vì sao loại bỏ riêng Nga lại làm tỷ lệ giảm mạnh?
-- **Người trình bày:** TV3 (Kiên)
+- **Người trình bày:** Bảo Kiên
 - **Nội dung trên slide:**
   - Trong 10 năm mốc có HDI, **Nga chiếm 7.1% tổng dân số** nhưng chiếm tới **16.0% tổng số ca tự tử** (tỷ lệ nền `32.78 ca/100k`).
   - Khi bỏ riêng Nga: tỷ lệ gộp tụt từ **12.68 → 11.46 ca/100k** (`Bias%` giảm từ `−12.24%` xuống `−2.91%`), trong khi trung vị cấp nước–năm hầu như không đổi (**10.06 → 9.84**).
@@ -549,7 +549,7 @@
 ---
 
 ### Slide 37. [Dự phòng Q6] Vì sao dự báo mức thay đổi $\Delta$ thắng dự báo trực tiếp?
-- **Người trình bày:** TV3 (Kiên)
+- **Người trình bày:** Bảo Kiên
 - **Nội dung trên slide:**
   - Mức nền năm trước đã nằm trọn trong `rate_t` ($r = 0.930$); chuyển đích sang $\Delta = y_{t+1} - y_t$ giúp mô hình tập trung học phần nhiễu/xu hướng nhỏ quanh 0 thay vì học lại hàm đồng nhất.
   - **Bằng chứng từ Ridge:** Siêu tham số tối ưu chọn **`alpha = 10,000`** (điều chuẩn rất mạnh), xác nhận phần lớn biến động ngắn hạn giữa hai năm liền kề mang tính nhiễu cao.
@@ -559,7 +559,7 @@
 ---
 
 ### Slide 38. [Dự phòng chung] Kiểm soát chất lượng & Tính tái lập (Reproducibility)
-- **Người trình bày:** Bất kỳ thành viên nào (TV1 / TV2 / TV3)
+- **Người trình bày:** Bất kỳ thành viên nào (Gia Huy / Hải Đăng / Bảo Kiên)
 - **Nội dung trên slide:**
   - **Minh bạch biến đổi dữ liệu:** Mọi bước lọc, gộp, ghép đều gọi `check_row_count()` in số dòng trước/sau.
   - **Tái lập độc lập (đã kiểm chứng trên Windows):** Cài mới từ `environment.yml`, chạy *Restart & Run All* đạt **66/66 ô code** qua cả 3 notebook chính (khớp MAE Q6 đến 3 chữ số thập phân).
